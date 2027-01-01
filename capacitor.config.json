@@ -1,0 +1,8 @@
+{
+  "appId": "com.artem.yakdystatysysidky",
+  "appName": "Дістати сусідку",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Дістати сусідку: Артем проти баби Наташі",
+  "description": "3D-гра про кумедні пранки Артема над сусідкою-бабусею Наташею у стилі «Дістати сусіда».",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
