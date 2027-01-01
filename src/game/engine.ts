@@ -197,6 +197,7 @@ export class PrankGameEngine {
     confusedTimer: 0,
     alertLostTimer: 0,
     stepTimer: 0,
+    mutterTimer: 11,
     blueHair: false,
   };
 
@@ -333,8 +334,13 @@ export class PrankGameEngine {
   }
 
   public togglePause() {
-    if (this.phase === 'playing') this.phase = 'paused';
-    else if (this.phase === 'paused') this.phase = 'playing';
+    if (this.phase === 'playing') {
+      this.phase = 'paused';
+      sound.pauseMusic();
+    } else if (this.phase === 'paused') {
+      this.phase = 'playing';
+      sound.resumeMusic();
+    }
     this.emitHud(true);
   }
 
@@ -347,6 +353,12 @@ export class PrankGameEngine {
 
   public toggleMute() {
     sound.toggleMute();
+    this.emitHud(true);
+  }
+
+  public toggleMusic() {
+    sound.unlock();
+    sound.toggleMusic();
     this.emitHud(true);
   }
 
@@ -739,7 +751,7 @@ export class PrankGameEngine {
 
     this.zoomPrankTime = 1.65;
     this.shakeTime = 0.35;
-    sound.playPrank(prank.soundKey);
+    sound.playPrank(prank.soundKey, prank.reactionType);
 
     const burstColor =
       prank.reactionType === 'dye' || prank.reactionType === 'flood'
@@ -991,6 +1003,7 @@ export class PrankGameEngine {
       if (this.natasha.alertLostTimer <= 0) {
         this.natasha.mode = 'confused';
         this.natasha.confusedTimer = 1.7;
+        sound.speakGrandma('confused');
       }
     } else {
       // Regular patrol loop
@@ -1029,6 +1042,14 @@ export class PrankGameEngine {
         }
         // Perform cozy room activity
         this.natasha.activityTimer -= dt;
+        if (this.phase === 'playing') {
+          this.natasha.mutterTimer -= dt;
+          if (this.natasha.mutterTimer <= 0) {
+            this.natasha.mutterTimer = 16 + Math.random() * 10;
+            const mutter = sound.speakGrandma('patrol');
+            this.spawnFloatingText(mutter, undefined, '#fde68a', this.natasha.x, this.natasha.y + 2.35, this.natasha.z);
+          }
+        }
         if (this.natasha.activityTimer <= 0) {
           this.advanceNatashaPatrol();
         }
@@ -1269,6 +1290,7 @@ export class PrankGameEngine {
       isHidden: this.artem.hiddenProp !== null,
       cameraMode: this.cameraMode,
       muted: sound.isMuted(),
+      musicMuted: sound.isMusicMuted(),
       natashaBubble,
       hoveredPrompt,
       nearbyPrompt,
@@ -1360,6 +1382,7 @@ export class PrankGameEngine {
     this.renderer.domElement.removeEventListener('pointermove', this.handlePointerMove);
     this.renderer.domElement.removeEventListener('pointerdown', this.handlePointerDown);
     this.renderer.domElement.removeEventListener('webglcontextlost', this.handleContextLost);
+    sound.dispose();
     this.textures.dispose();
     this.particleGeo.dispose();
     this.renderer.dispose();

@@ -7,6 +7,7 @@ import {
   EyeOff,
   Heart,
   ListChecks,
+  Music,
   Pause,
   Play,
   RotateCcw,
@@ -267,6 +268,17 @@ export default function App() {
               className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border border-[#5a3f2c] bg-[#33241b] text-[#f4e5d2] transition-colors hover:bg-[#473326]"
             >
               <Camera className="h-4 w-4" />
+            </button>
+            <button
+              onClick={() => engineRef.current?.toggleMusic()}
+              title={hud.musicMuted ? 'Увімкнути музику' : 'Вимкнути музику'}
+              className={`flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border transition-colors ${
+                hud.musicMuted
+                  ? 'border-[#4a3425] bg-[#211711] text-[#8d745f]'
+                  : 'border-[#5a3f2c] bg-[#33241b] text-[#f5c451] hover:bg-[#473326]'
+              }`}
+            >
+              <Music className="h-4 w-4" />
             </button>
             <button
               onClick={() => engineRef.current?.toggleMute()}

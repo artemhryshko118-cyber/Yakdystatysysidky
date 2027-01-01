@@ -195,6 +195,7 @@ export interface HudSnapshot {
   isHidden: boolean;
   cameraMode: CameraMode;
   muted: boolean;
+  musicMuted: boolean;
   natashaBubble: NatashaBubbleUI;
   hoveredPrompt: PromptTooltipUI;
   nearbyPrompt: PromptTooltipUI;
